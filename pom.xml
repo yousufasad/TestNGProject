@@ -78,6 +78,15 @@
 			<version>5.0.9</version>
 		</dependency>
 
+		<!-- Lombok updated for Java 21 compatibility -->
+		<dependency>
+		<groupId>org.projectlombok</groupId>
+		<artifactId>lombok</artifactId>
+		<version>1.18.34</version>
+		<scope>provided</scope>
+		</dependency>
+		<!-- Your other dependencies here -->
+		
 	</dependencies>
 
 	<build>
