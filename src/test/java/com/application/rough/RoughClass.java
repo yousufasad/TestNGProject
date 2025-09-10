@@ -1,7 +1,7 @@
 package com.application.rough;
 
 
-public class RoughClass1 {
+public class RoughClass {
 
 	public static void main(String[] args) {
 		//xpath: It is the address of the webelement with the help of this we can navigate to the webelement

@@ -26,7 +26,22 @@ public class RoughXPath {
 		
 		//Note: If Attribute is used then try to use Id, Name, Class
 		// If Text is used then try to use Link, Link text, Partial Link Text
+				
 		
+		
+		//Dynamic/Relative XPath:
+		/*
+		 * following
+		 * preceding
+		 * following-sibling
+		 * preceding-sibling
+		 * ancestor
+		 * descendant
+		 * child
+		 * parent
+		 * 
+		 */
+				
 
 	}
 
