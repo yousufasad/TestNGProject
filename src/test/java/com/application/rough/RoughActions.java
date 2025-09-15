@@ -61,13 +61,15 @@ public class RoughActions {
 
 		/************* Hidden Elements ********************/
 		// Scroll to hidden element
-		((JavascriptExecutor) driver).executeScript("argument[0].scrollIntoView(),element");
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", element);
+
 
 		// Click on hidden element
-		((JavascriptExecutor) driver).executeScript("argument[0].click().element");
+		((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+
 
 		// Enter text in hidden element
-		((JavascriptExecutor) driver).executeScript("argument[0].value('Text to enter').element");
+		((JavascriptExecutor) driver).executeScript("argument[0].value('Text to enter');",element);
 
 		/************* Button Element ********************/
 
