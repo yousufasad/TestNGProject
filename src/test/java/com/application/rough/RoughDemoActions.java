@@ -1,0 +1,93 @@
+package com.application.rough;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class RoughDemoActions {
+	
+	static WebDriver driver=null;
+
+	public static void main(String[] args) {
+
+//		1.Launch browser window
+		 driver = new ChromeDriver();
+
+// 		2.Maximise window
+		driver.manage().window().maximize();
+
+//		3.Delete all cookies
+		driver.manage().deleteAllCookies();
+
+//		4. Enter url
+		driver.get("https://demoqa.com/automation-practice-form"); // get() will wait till all the elements get loaded
+
+//		5. Wait for page to load
+		// driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+//		6. Enter First name and Last name
+		WebElement fName = driver.findElement(By.xpath("//input[@id='firstName']"));
+		System.out.println("I am chrome driver:");
+		//((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", fName);
+
+		fName.sendKeys("yousuf");
+
+		WebElement lName = driver.findElement(By.xpath("//input[@id='lastName']"));
+		lName.sendKeys("CM");
+
+//		6. Enter email
+		WebElement email = driver.findElement(By.xpath("//input[@id='userEmail']"));
+		email.sendKeys("yousuf@mailinator.com");
+
+//		6. Select gender(Male)
+		WebElement gender = driver.findElement(selectGender("Female"));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", gender);
+		gender.click();
+
+//		7. Enter the mobile no: using Java script executor	
+		WebElement mobileNumber = driver.findElement(By.xpath("//input[@id='userNumber']"));
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", mobileNumber); // to scroll
+		((JavascriptExecutor)driver).executeScript("arguments[0].value='9898989898'", mobileNumber); // to enter mobile no:
+			
+		// 10.Select DOB (14-Feb-1991)
+		WebElement dob= driver.findElement(By.xpath("//input[@id='dateOfBirthInput']"));
+		dob.click();
+		selectDOB("October", "1994","28");
+	}
+
+	public static By selectGender(String option) {
+		return By.xpath("//label[text()='"+option+"']");
+
+	}
+	
+	public static void selectDOB(String Month, String Year, String Date) {
+	    //Wait for calendar
+	    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+	    wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath("//select[contains(@class, 'month')]"), 0));
+		
+		//Locate month element
+		WebElement month = driver.findElement(By.xpath("//select[contains(@class, 'month')]"));
+		//Select month
+		Select selectMonth = new Select(month);
+		selectMonth.selectByVisibleText(Month);
+
+		//Locate year element
+		WebElement year = driver.findElement(By.xpath("//select[contains(@class, 'year')]"));
+		//Select month
+		Select selectYear = new Select(year);
+		selectYear.selectByVisibleText(Year);
+
+		//Locate Date Element
+		WebElement date = driver.findElement(By.xpath("//div[text()="+Date+" and contains(@aria-label, \""+Month+"\")]"));
+		//Select the date
+		date.click();
+		
+	}
+}
