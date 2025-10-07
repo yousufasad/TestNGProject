@@ -14,7 +14,7 @@ import org.openqa.selenium.WebElement;
 
 public class RoughAlertsDemoQA {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws InterruptedException {
 		
 //		Launch chrome Browser
 		WebDriver driver = new ChromeDriver();
@@ -43,6 +43,8 @@ public class RoughAlertsDemoQA {
 //		Print Alert message
 		System.out.println(alert.getText());
 		
+		Thread.sleep(3000);
+		
 //		Click on OK button
 		alert.accept();
 		
@@ -56,6 +58,8 @@ public class RoughAlertsDemoQA {
 		
 //		Print Alert message
 		System.out.println(alert.getText());
+		
+		Thread.sleep(3000);
 
 //		Click on Cancel button
 		alert.dismiss();
@@ -68,7 +72,9 @@ public class RoughAlertsDemoQA {
 		
 //		Print Alert message
 		System.out.println(alert.getText());
-
+		
+		Thread.sleep(3000);
+		
 //		Click on OK button
 		alert.accept();
 		
